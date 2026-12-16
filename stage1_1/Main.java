@@ -1,6 +1,6 @@
 package stage1_1;
-import java.math.BigDecimal;
 
+import java.math.BigDecimal;
 
 // custom checked exception
 // Java forces the programmer to handle it using try-catch or declare it using
@@ -44,6 +44,8 @@ abstract class account {
     }
 
     // withdraw
+    // Notice throws InsufficientFundsException.
+    // It tells Java that this method might generate a checked exception.
     public void withdraw(BigDecimal amount) throws InsuffientFundsException {
         if (amount.compareTo(BigDecimal.ZERO) <= 0) {
             throw new InvalidAmountException(
@@ -120,15 +122,19 @@ public class Main {
             // Transfer
             savings.transferMoney(current, new BigDecimal("2000.00"));
         } catch (InsuffientFundsException e) {
-            // Display final balances
-            System.out.println("\n--- Final Account Details ---");
-
-            savings.display();
-
-            System.out.println();
-
-            current.display();
+            System.out.println("Bank Error: " + e.getMessage());
+        } catch (InvalidAmountException e) {
+            System.out.println("Invalid Amount: " + e.getMessage());
         }
+
+        // Display final balances
+        System.out.println("\n--- Final Account Details ---");
+
+        savings.display();
+
+        System.out.println();
+
+        current.display();
     }
 
 }
