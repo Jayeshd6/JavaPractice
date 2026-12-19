@@ -3,8 +3,8 @@ package stage1_1;
 import java.math.BigDecimal;
 
 // custom checked exception
-// Java forces the programmer to handle it using try-catch or declare it using
-// throws.
+// Java forces the programmer to handle it using try-catch or 
+// declare it using throws.
 class InsuffientFundsException extends Exception {
     public InsuffientFundsException(String message) {
         super(message);

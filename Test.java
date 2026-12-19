@@ -1,4 +1,4 @@
-package JavaPractice;
+// package JavaPractice;
 //This tells Java that your Test class belongs to the JavaPractice package.
 //Therefore, the fully qualified name of your class is:
 //JavaPractice.Test
