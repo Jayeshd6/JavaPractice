@@ -138,3 +138,72 @@ public class Main {
     }
 
 }
+
+/*
+Concept 1: Classes and Objects
+A class is a blueprint. An object is an actual instance created from that blueprint.
+
+Concept 1: Classes and Objects
+A class is a blueprint. An object is an actual instance created from that blueprint.
+
+Concept 3: Abstract Classes
+An abstract class is a class that cannot be directly instantiated.
+
+It is useful when multiple classes share common functionality but should have 
+their own specific implementations.
+
+Concept 4: Encapsulation
+Encapsulation means keeping data protected and allowing controlled
+access through methods.
+In Java, we have different data types for storing numbers.
+
+For example:
+double amount = 100.50;
+
+
+But we should avoid double for financial calculations because floating-point numbers can introduce precision errors.
+
+Example:
+double result = 0.1 + 0.2;
+
+System.out.println(result);
+
+
+Output:
+0.30000000000000004
+
+
+This is not desirable when handling money.
+
+Instead, Java provides BigDecimal.
+BigDecimal amount = new BigDecimal("100.50");
+
+BigDecimal amount2 = new BigDecimal("200.50");
+
+BigDecimal total = amount.add(amount2);
+
+System.out.println(total);
+
+
+Output:
+301.00
+
+
+Important BigDecimal operations:
+Operation	Method
+Addition	add()
+Subtraction	subtract()
+Multiplication	multiply()
+Division	divide()
+Comparison	compareTo()
+Important: Use strings when creating monetary values:
+new BigDecimal("100.50");
+Avoid:
+new BigDecimal(100.50);
+
+Checked Exception	                                        Unchecked Exception
+Checked by compiler	                                        Not checked by compiler
+Must be handled or declared	                                Handling is optional
+Extends Exception(excluding RuntimeException subclasses)	Extends RuntimeException
+
+*/
