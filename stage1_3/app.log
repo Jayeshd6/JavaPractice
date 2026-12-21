@@ -1,0 +1,12 @@
+2026-12-19T10:15:30Z INFO /api/users User fetched successfully
+2026-12-19T10:16:30Z ERROR /api/orders Order creation failed
+2026-12-19T10:17:30Z ERROR /api/users User not found
+2026-12-19T10:18:30Z WARN /api/payment Payment taking longer
+2026-12-19T10:19:30Z ERROR /api/orders Database connection failed
+2026-12-19T10:20:30Z ERROR /api/orders Invalid order request
+2026-12-19T10:21:30Z ERROR /api/users Authentication failed
+2026-12-19T10:22:30Z ERROR /api/payment Payment failed
+2026-12-19T10:23:30Z ERROR /api/orders Timeout occurred
+2026-12-19T10:24:30Z INFO /api/products Products fetched successfully
+2026-12-19T10:25:30Z ERROR /api/products Product not found
+2026-12-19T10:26:30Z ERROR /api/payment Payment gateway error
