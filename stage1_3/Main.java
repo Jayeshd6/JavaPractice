@@ -267,4 +267,6 @@ Line 2 → Process → Discard
 Line 3 → Process → Discard
 Only the current line needs to be held for processing.
 
+This is why BufferedReader is useful when processing large log files.
+
 */
