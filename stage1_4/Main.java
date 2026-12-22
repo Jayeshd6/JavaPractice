@@ -84,7 +84,7 @@ enum NotificationType {
 
     private final Supplier<NotificationSender> factory;
 
-    // The constructor:stores the corresponding object creator.
+    // The constructor:stores the corresponding object creator -->> factory.
     NotificationType(Supplier<NotificationSender> factory) {
         this.factory = factory;
     }
@@ -131,7 +131,7 @@ public class Main {
 
 /*
  * 1. What is an Enum in Java?
- * An enum is a special Java type used to represent a fixed set of constants.
+ * An enum is a special Java data type used to represent a fixed set of constants.
  * 
  * For example, imagine a notification system. We support only three
  * notification types:
@@ -147,10 +147,9 @@ public class Main {
  * 
  * But what if we want each constant to know how to create its corresponding
  * notification object?
+ * Each notification type has its own object-creation behavior. 
  * 
  * 
- * Each notification type has its own object-creation behavior.
- * Similarly:
  * Enum constant Associated class
  * EMAIL EmailSender
  * SMS SmsSender
