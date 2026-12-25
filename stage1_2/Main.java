@@ -4,8 +4,8 @@ import java.util.HashMap;
 import java.util.Objects;
 
 class LRUcache<K, V> {
+    
     // node of doubly linked list
-
     //static nested class can acess only static members of outer class;
     //it does not need an instance of outer class to be instantiated
     //Test be the outer class and xyz be the inner static class
