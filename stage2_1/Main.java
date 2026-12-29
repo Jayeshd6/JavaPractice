@@ -64,7 +64,7 @@ class order {
     }
     // - items.stream() creates a stream of order items.
     // - mapToDouble() converts each item into its calculated total.
-    // - OrderItem::getTotal calls the getTotal() method for each item.
+    // - orderItem::getTotal calls the getTotal() method for each item.
     // - sum() adds all the values.
 
 }
@@ -72,6 +72,61 @@ class order {
 public class Main {
     public static void main(String[] args) {
         
+          // Create customers
+        Customer c1 = new Customer(1, "Jayesh");
+        Customer c2 = new Customer(2, "Rahul");
+        Customer c3 = new Customer(3, "Amit");
+        Customer c4 = new Customer(4, "Priya");
+
+        // Create orders
+        List<order> orders = List.of(
+
+            new order(
+                101, c1, LocalDate.of(2026, 1, 10),
+                List.of(
+                    new orderItem("Laptop", "Electronics", 50000, 1),
+                    new orderItem("Mouse", "Electronics", 1000, 2)
+                )
+            ),
+
+            new order(
+                102, c2, LocalDate.of(2026, 1, 15),
+                List.of(
+                    new orderItem("T-Shirt", "Clothing", 1000, 2),
+                    new orderItem("Jeans", "Clothing", 2000, 1)
+                )
+            ),
+
+            new order(
+                103, c1, LocalDate.of(2026, 2, 5),
+                List.of(
+                    new orderItem("Mobile", "Electronics", 20000, 1),
+                    new orderItem("Shoes", "Footwear", 3000, 1)
+                )
+            ),
+
+            new order(
+                104, c3, LocalDate.of(2026, 2, 20),
+                List.of(
+                    new orderItem("Laptop", "Electronics", 60000, 1)
+                )
+            ),
+
+            new order(
+                105, c4, LocalDate.of(2026, 3, 10),
+                List.of(
+                    new orderItem("Jacket", "Clothing", 3000, 2),
+                    new orderItem("Shoes", "Footwear", 4000, 1)
+                )
+            ),
+
+            new order(
+                106, c2, LocalDate.of(2026, 3, 15),
+                List.of(
+                    new orderItem("Mobile", "Electronics", 15000, 1)
+                )
+            )
+        );
 
 
 
@@ -98,7 +153,7 @@ public class Main {
             System.out.println(category + " " + revenue)
         );
 
-        // task2 : Top 2 customers 
+        // task2 : Top 3 customers 
         Map<Customer,Double> customer_spending = orders.stream()
             .collect(Collectors.groupingBy(
                 order->order.customer,
@@ -141,12 +196,31 @@ public class Main {
                     Collectors.counting()
                 )
                 );
-        
-        
-        
-        
-        
 
+                System.out.println("\nMonthly order Trends:");
+
+        monthlyorders.entrySet()
+            .stream()
+            .sorted(Map.Entry.comparingByKey())
+            .forEach(entry ->
+                System.out.println(
+                    entry.getKey() + " : " + entry.getValue() + " orders"
+                )
+            );
+
+
+        // partition orders by amount
+        Map<Boolean,List<order>> partitionedorders = orders.stream()
+            .collect(Collectors.partitioningBy(item -> item.getTotal()>10000));
+
+        
+        System.out.println("\norders Above ₹10,000:");
+
+        partitionedorders.get(true).forEach(order ->
+            System.out.println(                   
+                "order " + order.orderId +
+                " : ₹" + order.getTotal())
+        );    
 
     }
 }
@@ -173,9 +247,9 @@ public class Main {
  * nested elements into one stream.
  * 
  * Imagine:
- * Orders containing items
- * Order 1 → Laptop, Mouse
- * Order 2 → Keyboard, Monitor
+ * orders containing items
+ * order 1 → Laptop, Mouse
+ * order 2 → Keyboard, Monitor
  * flatMap()
  * 
  * Laptop, Mouse, Keyboard, Monitor
@@ -189,6 +263,7 @@ public class Main {
  * 
  * 
  * For example, it groups products into Electronics, Clothing, etc.
+ * 
  * 5. summingDouble()
  * Calculates the sum of numeric values.
  * Collectors.summingDouble(
@@ -204,7 +279,7 @@ public class Main {
  * );
  * 
  * 
- * It returns a Map<Boolean, List<Order>>.
+ * It returns a Map<Boolean, List<order>>.
  * 
  * 
  */
